@@ -7,7 +7,7 @@ const html=readFileSync('index.html','utf8');
 const css=readFileSync('styles.css','utf8');
 const removedKeys=['classicBaseplate','flatTerrain','village','castle','suburban','pirateIsland','modernCity','startingPlace','classicObby','racing'];
 const checks=[
- ['page title and metadata identify Gorbus Engine 3.2.0',html.includes('<title>Gorbus Engine 3.2.0</title>')&&html.includes('name="gorbus-engine-version" content="3.2.0"')],
+ ['page title and metadata identify Gorbus Engine 3.2.0',/<title>Gorbus Engine 3\.[23]\.0<\/title>/.test(html)&&/name="gorbus-engine-version" content="3\.[23]\.0"/.test(html)],
  ['the ten 3.1 starter-template keys are absent from generated editor code',removedKeys.every(key=>!main.includes(key))],
  ['legacy template scene constructors are absent',!main.includes('createGE310TemplateWorld')&&!main.includes('addGE310House')&&!main.includes('addGE310Tree')],
  ['launcher still creates a new project from the base template',main.includes('ge32NewExperience')&&main.includes("showCreateProject('baseplate')")],

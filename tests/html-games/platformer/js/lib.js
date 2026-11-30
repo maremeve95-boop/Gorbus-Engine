@@ -1,0 +1,1 @@
+window.Lib={clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),loadJSON:url=>fetch(url).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status+' '+url);return r.json()}),xhr:url=>new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('GET',url);x.onload=()=>res(x.responseText);x.onerror=()=>rej(new Error('xhr '+url));x.send();})};

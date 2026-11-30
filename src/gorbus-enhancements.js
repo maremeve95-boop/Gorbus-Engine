@@ -2,7 +2,8 @@ import './gorbus-ai-attachments.js';
 import './gorbus-enhancements.css';
 
 const ACCOUNT_URL = 'https://puter.com/';
-const MODEL_LABEL = 'DeepSeek V4.1 Flash';
+let MODEL_LABEL = 'NVIDIA Nemotron 3 Ultra 550B A55B · FREE';
+let sessionAIUsage = { requests: 0, inputTokens: 0, outputTokens: 0, estimated: false, model: '—' };
 let compilerPromise = null;
 let accountButton = null;
 let accountModal = null;
@@ -96,10 +97,11 @@ function createAccountModal() {
           '<div class="gorbus-usage-foot"><span data-account-percent>Esperando datos de Puter</span><span data-account-allowance>—</span></div>' +
           '<p class="gorbus-account-note">Puter entrega el límite y el consumo mensual de recursos, además del desglose por API de esta aplicación. Las cifras dependen de los datos que devuelva Puter y pueden tardar alrededor de un minuto en actualizarse.</p>' +
         '</section>' +
+        '<section class="gorbus-account-session"><div class="gorbus-section-heading"><h3>Uso de Gorbus AI</h3><span>SESIÓN ACTUAL</span></div><div class="gorbus-session-stats"><div><strong data-session-requests>0</strong><small>Peticiones</small></div><div><strong data-session-input>0</strong><small>Tokens entrada*</small></div><div><strong data-session-output>0</strong><small>Tokens salida*</small></div></div><p class="gorbus-account-note">*Cuando Puter no devuelve tokens se muestran estimaciones aproximadas. El consumo mensual oficial aparece arriba.</p></section>' +
         '<section class="gorbus-account-details"><div class="gorbus-section-heading"><h3>Actividad de Gorbus</h3><span>ESTE PROYECTO</span></div>' +
           '<div class="gorbus-usage-list" data-account-apis><div class="gorbus-usage-empty">Inicia sesión para consultar la actividad.</div></div></section>' +
         '<section class="gorbus-account-model"><div class="gorbus-model-icon">' + icon('sparkle') + '</div>' +
-          '<div><span>ASISTENTE ACTIVO</span><strong>' + MODEL_LABEL + '</strong><small>Modelo fijo · Sin selector</small></div><span class="gorbus-model-fixed">FIJO</span></section>' +
+          '<div><span>ASISTENTE ACTIVO</span><strong data-account-model>' + MODEL_LABEL + '</strong><small data-account-model-note>Modelo fijo · variante :free de Puter · sujeto a cuotas</small></div><span class="gorbus-model-fixed">FIJO</span></section>' +
         '<p class="gorbus-account-feedback" data-account-feedback aria-live="polite"></p>' +
       '</div>' +
       '<footer class="gorbus-account-footer"><div class="gorbus-account-footer-links"><a href="' + ACCOUNT_URL + '" target="_blank" rel="noopener noreferrer">Abrir Puter ' + icon('external') + '</a></div>' +
@@ -107,6 +109,9 @@ function createAccountModal() {
         '<button type="button" class="gorbus-account-signout" data-account-signout>' + icon('logout') + ' Cerrar sesión</button></div></footer>' +
     '</section>';
   document.body.appendChild(accountModal);
+  const initialStats = { '[data-session-requests]': sessionAIUsage.requests, '[data-session-input]': sessionAIUsage.inputTokens, '[data-session-output]': sessionAIUsage.outputTokens };
+  Object.entries(initialStats).forEach(([selector, value]) => { const node = accountModal.querySelector(selector); if (node) node.textContent = Number(value).toLocaleString('es-ES'); });
+  const initialModel = accountModal.querySelector('[data-account-model]'); if (initialModel) initialModel.textContent = MODEL_LABEL;
   accountModal.addEventListener('click', function(event) {
     if (event.target === accountModal || event.target.closest('[data-account-close]')) closeAccount();
   });
@@ -496,3 +501,24 @@ window.GorbusUpgradeAI = {
   refreshAccount: refreshAccount,
   openAccount: openAccount
 };
+
+window.addEventListener('gorbus-ai-model-updated', function(event) {
+  const detail = event.detail || {};
+  MODEL_LABEL = 'NVIDIA Nemotron 3 Ultra 550B A55B · FREE';
+  if (accountModal) { const label = accountModal.querySelector('[data-account-model]'); if (label) label.textContent = MODEL_LABEL; }
+});
+window.addEventListener('gorbus-ai-usage-updated', function(event) {
+  const usage = event.detail || {};
+  sessionAIUsage.requests += 1;
+  sessionAIUsage.inputTokens += Number(usage.inputTokens ?? usage.estimatedInput ?? 0);
+  sessionAIUsage.outputTokens += Number(usage.outputTokens ?? usage.estimatedOutput ?? 0);
+  sessionAIUsage.estimated = sessionAIUsage.estimated || !usage.actual;
+  sessionAIUsage.model = usage.model || sessionAIUsage.model;
+  if (!accountModal) return;
+  const set = (selector, value) => { const node = accountModal.querySelector(selector); if (node) node.textContent = Number(value).toLocaleString('es-ES'); };
+  set('[data-session-requests]', sessionAIUsage.requests);
+  set('[data-session-input]', sessionAIUsage.inputTokens);
+  set('[data-session-output]', sessionAIUsage.outputTokens);
+  const model = accountModal.querySelector('[data-account-model]'); if (model) model.textContent = sessionAIUsage.model;
+  const note = accountModal.querySelector('[data-account-model-note]'); if (note) note.textContent = sessionAIUsage.estimated ? 'Uso de esta sesión · tokens estimados cuando falta el dato de Puter' : 'Uso de esta sesión · tokens informados por Puter';
+});

@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>GE HTML runtime harness</title>
+<style>body{margin:0}#stage{position:relative;width:640px;height:400px}.ge-html-frame{width:100%;height:100%;border:0}</style></head>
+<body><div id="stage"></div>
+<script type="module">
+import { HtmlGameHost } from '/src/html-runtime/host.js';
+import { readZip, GamePackage } from '/src/html-runtime/vfs.js';
+window.GE = { HtmlGameHost, readZip, GamePackage, events: [], host: null };
+window.GE.start = async (zipName, opts = {}) => {
+  const buf = await (await fetch('/__zip/' + zipName)).arrayBuffer();
+  const pkg = await readZip(buf, zipName);
+  window.GE.events = [];
+  const host = window.GE.host || new HtmlGameHost({ container: document.getElementById('stage'), onEvent: (e) => window.GE.events.push(e) });
+  window.GE.host = host; window.GE.pkg = pkg;
+  await host.run(pkg, opts);
+  return { entries: pkg.entryCandidates(), files: pkg.fileCount };
+};
+window.GE.ready = true;
+</script></body></html>

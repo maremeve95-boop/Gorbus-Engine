@@ -1,0 +1,129 @@
+/* Gorbus Engine 1.0.1 — Unity-like layout and a quieter professional studio finish. */
+:root{--ge101-left:190px;--ge101-right:276px;--ge101-accent:#9a89ff;--ge101-panel:#1a1d25;--ge101-line:#303642}
+.workspace{grid-template-columns:minmax(165px,var(--ge101-left)) minmax(340px,1fr) minmax(250px,var(--ge101-right))!important;gap:0!important;background:#11141b}
+.ge101-hierarchy-panel{display:flex!important;flex-direction:column;min-width:0;overflow:hidden;border-right:1px solid var(--ge101-line);background:linear-gradient(180deg,#1c2029,#171b23)}
+.ge101-hierarchy-panel .explorer-pane{display:flex;flex:1;min-height:0;border:0;background:transparent}
+.ge101-hierarchy-panel .panel-heading,.ge101-inspector-panel .panel-heading{height:35px;min-height:35px;background:linear-gradient(90deg,#242936,#1b202a);border-bottom:1px solid #343b49}
+.ge101-hierarchy-panel .panel-heading strong,.ge101-inspector-panel .panel-heading strong{font-size:9px;letter-spacing:.5px}
+.ge101-hierarchy-panel .hierarchy-list{padding:5px 6px;overflow:auto}
+.ge101-hierarchy-panel .object-row{height:25px;border-radius:4px;font-size:9px}
+.ge101-hierarchy-panel .object-row.selected{background:linear-gradient(90deg,rgba(119,100,220,.28),rgba(84,74,137,.16));box-shadow:inset 2px 0 #9c8bff}
+.ge101-inspector-panel{display:flex;flex-direction:column;min-width:0;overflow:hidden;border-left:1px solid #313744;background:linear-gradient(180deg,#1d222c,#171b23)}
+.ge101-inspector-panel .properties-pane{display:flex;flex:1;min-height:0;overflow:hidden;border:0}
+.ge101-inspector-panel .inspector-content{overflow:auto}
+.ge101-inspector-panel .inspector-section{border-bottom:1px solid #2d3440}
+.ge101-inspector-panel .section-heading{height:31px;font-size:9px}
+.center-panel{min-width:0;min-height:0;background:#0d1118}
+.viewport-header{height:34px;min-height:34px;background:linear-gradient(90deg,#222733,#191f29);border-bottom:1px solid #353c49}
+.viewport-tabs .viewport-tab{font-size:9px}
+.viewport{background:radial-gradient(ellipse at 50% 35%,#27344b 0%,#161d2a 48%,#080b11 100%)}
+.viewport-background{background:radial-gradient(ellipse at 65% 10%,rgba(115,135,188,.22),transparent 42%),linear-gradient(180deg,rgba(15,20,32,.08),rgba(7,10,17,.25));opacity:1}
+.viewport-hud{top:9px;left:10px}
+.viewport-hud .hud-pill{border:1px solid rgba(159,169,195,.22);background:rgba(16,21,31,.7);backdrop-filter:blur(8px)}
+.viewport-footer{background:#171c25;border-top:1px solid #303744}
+.bottom-panel{height:180px;min-height:116px;border-top:1px solid #454c5b;background:#1a1e27;box-shadow:0 -7px 26px rgba(0,0,0,.16)}
+.bottom-panel.collapsed{height:30px;min-height:30px}
+.bottom-tabs{height:31px;min-height:31px;background:linear-gradient(90deg,#222834,#1a2029);border-bottom:1px solid #333b49}
+.bottom-tab{font-size:8px;letter-spacing:.15px}
+#projectContent.bottom-content{display:grid;grid-template-columns:minmax(135px,16%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0;padding:0;overflow:hidden;background:#171c25}
+#projectContent.hidden{display:none!important}
+.ge101-project-tree{grid-column:1;grid-row:1;width:auto!important;min-width:0;overflow:auto;border-right:1px solid #303744;background:#171b23;padding:8px 9px;font-size:8px}
+.ge101-project-assets{grid-column:2;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:29px 29px 1fr;min-width:0;overflow:hidden;padding:0 8px 5px;background:linear-gradient(180deg,#1b202a,#171b23)}
+.ge101-assets-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #2e3643}
+.ge101-assets-heading>div{display:flex;align-items:baseline;gap:8px;min-width:0}
+.ge101-assets-heading strong{font-size:9px;color:#dce1ec}
+.ge101-assets-heading small{color:#7f8b9f;font-size:7px}
+.ge101-assets-heading>span{color:#637087;font:7px var(--mono);letter-spacing:.7px}
+.ge101-project-assets .toolbox-tabs{grid-row:2;grid-column:1;display:flex;gap:4px;align-items:center;padding:3px 0;background:transparent;border:0}
+.ge101-project-assets .toolbox-tab{height:22px;padding:0 9px;border:1px solid transparent;border-radius:4px;font-size:7px}
+.ge101-project-assets .toolbox-tab.active{border-color:#62578f;background:#312c49;color:#e1dbff;box-shadow:none}
+.ge101-project-assets .toolbox-search{height:22px;margin:3px 0 3px 5px;width:min(190px,34vw);grid-row:2;grid-column:2;align-self:center}
+.ge101-project-assets .toolbox-section-title{display:none}
+.ge101-project-assets .toolbox-grid{grid-row:3;grid-column:1/3;display:grid;grid-template-columns:repeat(auto-fill,minmax(73px,1fr));grid-auto-rows:75px;gap:5px;padding:3px 1px 8px;overflow:auto;align-content:start}
+.ge101-project-assets .toolbox-item{display:flex;align-items:center;justify-content:flex-start;gap:3px;min-width:0;min-height:0;padding:4px 4px 3px;border:1px solid #323b4a;border-radius:4px;background:linear-gradient(145deg,#252c38,#1b212c);text-align:center;box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.ge101-project-assets .toolbox-item:hover{transform:translateY(-1px);border-color:#8274ca;background:linear-gradient(145deg,#30334a,#242a39)}
+.ge101-project-assets .toolbox-preview{height:41px;min-height:41px;width:100%;border:0;background:radial-gradient(circle at 50% 28%,#45536b,#252d3c 72%);font-size:21px}
+.ge101-prefab-preview svg{width:25px;height:25px}
+.ge101-project-assets .toolbox-item strong{max-width:100%;font-size:7px}
+.ge101-project-assets .toolbox-item small{font-size:6px}
+.ge101-project-assets .toolbox-empty{grid-row:3;grid-column:1/3}
+.ge101-project-actions{display:none!important}
+.asset-inspector[hidden]{display:none!important}
+.ge101-edit-actions{display:flex;align-items:center;gap:3px;padding:3px 5px;border-left:1px solid #363e4b;border-right:1px solid #363e4b}
+.ge101-action{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:27px;padding:0 6px;border:1px solid transparent;border-radius:5px;background:transparent;color:#aeb8c9;font-size:7px;white-space:nowrap;cursor:pointer}
+.ge101-action svg{width:13px;height:13px}
+.ge101-action:hover:not(:disabled){border-color:#4c5262;background:#2b3140;color:#f1efff}
+.ge101-action.active{border-color:#7667c1;background:#342f50;color:#e5dfff}
+.ge101-action:disabled{opacity:.34;cursor:not-allowed}
+.ge101-camera-tools{display:flex;align-items:center;gap:2px;margin-right:6px;padding:2px;border:1px solid #373f4d;border-radius:5px;background:#171c25}
+.ge101-camera-tools button{height:21px;padding:0 6px;border:1px solid transparent;border-radius:3px;color:#8793a7;font-size:7px;white-space:nowrap}
+.ge101-camera-tools button:hover{color:#d5d9e4;background:#292f3d}
+.ge101-camera-tools button.active{border-color:#665a9e;background:#35304f;color:#e0d9ff}
+.ge101-post-label{color:#69768c;font:7px var(--mono);letter-spacing:.7px}
+.toolbar{gap:5px}
+.toolbar .ge101-action span{display:inline}
+.toolbar .ge101-action[data-ge101-action="bloom"]{border-color:#3d4654}
+.studio-play-controls{box-shadow:0 0 0 1px rgba(148,127,255,.12),0 0 20px rgba(135,112,241,.09)}
+.panel-heading .panel-icon{color:#a79aff}
+.object-row .object-glyph{color:#a99cff}
+.section-heading span:first-child{color:#a99cff}
+.main-menu button:hover{background:#30364a;color:#f4f2ff}
+.ge101-hierarchy-panel .scene-root{margin:4px 7px;border-radius:4px;background:#252d3b}
+.ge101-hierarchy-panel .left-footer{margin-top:auto;height:26px;min-height:26px;border-top:1px solid #2c3442;color:#7f8ba0}
+.ge101-hierarchy-panel .hierarchy-tools{padding:6px 8px}
+.ge101-hierarchy-panel .search-wrap{height:25px}
+.ge101-project-assets .toolbox-search{grid-row:2;grid-column:2;justify-self:end;width:min(190px,34vw)}
+.ge101-project-assets .toolbox-tabs{grid-row:2;grid-column:1;justify-self:start;max-width:100%;overflow:auto}
+@media(max-width:1120px){:root{--ge101-left:165px;--ge101-right:250px}.ge101-action span{display:none}.ge101-camera-tools button{padding:0 4px}}
+@media(max-width:900px){:root{--ge101-left:145px;--ge101-right:225px}.ge101-project-assets .toolbox-grid{grid-template-columns:repeat(auto-fill,minmax(65px,1fr))}.ge101-camera-tools button{font-size:6px}}
+@media(max-width:720px){
+  .workspace{grid-template-columns:minmax(0,1fr)!important}
+  .ge101-hierarchy-panel,.ge101-inspector-panel{display:none!important}
+  .bottom-panel{height:156px}
+  #projectContent.bottom-content{grid-template-columns:minmax(78px,24%) minmax(0,1fr)}
+  .ge101-project-tree{font-size:7px;padding:5px}
+  .ge101-project-assets{grid-template-rows:24px 26px 1fr;padding:0 4px 3px}
+  .ge101-project-assets .toolbox-grid{grid-auto-rows:66px;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:3px}
+  .ge101-project-assets .toolbox-preview{height:34px;min-height:34px}
+  .ge101-project-assets .toolbox-item strong{font-size:6px}
+  .ge101-camera-tools{display:none}
+  .ge101-edit-actions{padding:2px}
+  .ge101-action{width:27px;padding:0}
+  .ge101-action span{display:none!important}
+  .ge101-post-label{display:none}
+}
+@media(max-width:480px){.ge101-edit-actions [data-ge101-action="snap"]{display:none}.ge101-project-assets .toolbox-tabs{max-width:100%}.ge101-project-assets .toolbox-search{display:none}}
+@media(prefers-reduced-motion:reduce){.ge101-action,.toolbox-item{transition:none!important}}
+
+/* GE 1.0.1 polish: viewport clarity, prefabs and focus states. */
+.viewport{isolation:isolate}.viewport canvas{filter:contrast(1.035) saturate(1.045)}.ge101-project-assets .toolbox-item{align-items:center;text-align:center}.ge101-project-assets .toolbox-item .toolbox-preview{display:grid;place-items:center;border-radius:4px}.ge101-project-assets .toolbox-tabs .toolbox-tab{flex:0 0 auto}.ge101-inspector-panel .component-tag{border:1px solid #3a4353;background:linear-gradient(120deg,#252d3b,#1e2530);box-shadow:inset 0 1px rgba(255,255,255,.035)}.ge101-hierarchy-panel .object-row:hover{background:rgba(126,139,166,.12)}.ge101-action:focus-visible,.ge101-camera-tools button:focus-visible,.ge101-project-assets .toolbox-item:focus-visible{outline:2px solid #a89bff;outline-offset:2px}
+
+.ge101-prefab-settings{margin:8px 8px 10px;padding:9px;border:1px solid #3b4052;border-radius:6px;background:linear-gradient(145deg,rgba(44,48,65,.74),rgba(27,32,43,.92));box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.ge101-prefab-title{display:flex;align-items:center;gap:7px;margin-bottom:8px;color:#e0e4ef;font-size:9px}
+.ge101-prefab-title>span{display:grid;place-items:center;width:20px;height:20px;border:1px solid #5b5486;border-radius:5px;background:#332f4b;color:#c9c0ff;font:7px var(--mono)}
+.ge101-prefab-row{display:grid;grid-template-columns:1fr 78px;gap:8px;align-items:center;margin:5px 0;color:#98a4b7;font-size:8px}
+.ge101-prefab-row input{width:100%;height:25px;border:1px solid #414a5b;border-radius:4px;background:#151a24;color:#e8eaf2;padding:0 6px;font-size:9px}
+.ge101-prefab-meta{margin:5px 0;color:#8591a5;font-size:8px;line-height:1.5;overflow-wrap:anywhere}
+.ge101-prefab-buttons{display:flex;gap:5px;margin-top:8px}
+.ge101-prefab-buttons button{flex:1;min-height:25px;border:1px solid #485166;border-radius:4px;background:#242b39;color:#bec7d6;font-size:7px;cursor:pointer}
+.ge101-prefab-buttons button:hover{border-color:#8778d1;background:#302d49;color:#eeeaff}
+
+.ge101-waypoint-list{display:grid;gap:5px;margin-top:7px;max-height:142px;overflow:auto;padding-right:2px}.ge101-waypoint-row{display:grid;grid-template-columns:31px repeat(3,minmax(0,1fr));gap:4px;align-items:center}.ge101-waypoint-row label{color:#a8b1c2;font:7px var(--mono)}.ge101-waypoint-row input{min-width:0;width:100%;height:23px;border:1px solid #3b4657;border-radius:4px;background:#151a24;color:#dbe1ed;padding:0 4px;font:8px var(--mono)}.ge101-waypoint-row input:focus{outline:1px solid #9989ec;border-color:#9989ec}
+
+.ge101-pointer-lock-prompt{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:20px;background:rgba(5,8,14,.42);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.ge101-pointer-lock-prompt[hidden]{display:none}
+.ge101-pointer-lock-panel{display:grid;gap:9px;width:min(340px,calc(100vw - 40px));padding:20px;border:1px solid rgba(155,142,244,.32);border-radius:13px;background:linear-gradient(155deg,#23283a,#151a26);color:#e9e9f4;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 28px rgba(126,108,231,.16);text-align:center}
+.ge101-pointer-lock-panel strong{font-size:14px}
+.ge101-pointer-lock-panel span{color:#a4aec0;font-size:11px;line-height:1.5}
+.ge101-pointer-lock-panel button{min-height:36px;border:1px solid rgba(159,145,255,.45);border-radius:7px;background:linear-gradient(135deg,#6555bd,#453b88);color:#fff;font-weight:650;cursor:pointer}
+.ge101-pointer-lock-panel button:hover{filter:brightness(1.13)}
+@media(prefers-reduced-motion:reduce){.ge101-pointer-lock-panel{scroll-behavior:auto}}
+/* GE 1.0.4 */
+.console-error-jump{display:inline-flex;align-items:center;min-height:20px;margin-left:9px;padding:0 7px;border:1px solid rgba(238,104,104,.35);border-radius:5px;background:rgba(176,66,66,.12);color:#f3a1a1;font:inherit;font-size:10px;cursor:pointer}
+.console-error-jump:hover{border-color:rgba(255,130,130,.65);background:rgba(176,66,66,.22);color:#ffd0d0}
+.ge104-sensor-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ge104-sensor-row input{accent-color:#8c7bff;width:15px;height:15px;cursor:pointer}
+.ge101-tool-magnet{width:23px;height:23px;display:inline-grid;place-items:center;align-self:center;margin:0 1px 0 -2px;padding:0;border:1px solid rgba(142,132,188,.18);border-radius:5px;background:rgba(22,27,39,.8);color:#8792aa;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.ge101-tool-magnet svg{width:13px;height:13px}
+.ge101-tool-magnet:hover{border-color:rgba(164,149,255,.48);color:#c7beff}
+.ge101-tool-magnet.active{border-color:rgba(155,139,255,.55);background:rgba(126,106,228,.16);color:#d0c7ff;box-shadow:0 0 12px rgba(124,102,222,.18)}

@@ -1,0 +1,15 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Snake</title>
+<style>body{margin:0;background:#101418;color:#cde;font:14px monospace;text-align:center}canvas{background:#000;margin-top:8px}</style></head>
+<body><div id="hud">Puntos: <b id="score">0</b> · Récord: <b id="best">0</b></div><canvas id="c" width="320" height="320"></canvas>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d'),N=16,S=20;
+let snake=[{x:8,y:8}],dir={x:1,y:0},food={x:12,y:8},score=0,last=0,acc=0,ac;
+let best=Number(localStorage.getItem('snake-best')||0);document.getElementById('best').textContent=best;
+function beep(){try{ac=ac||new AudioContext();const o=ac.createOscillator(),v=ac.createGain();o.connect(v);v.connect(ac.destination);v.gain.value=.05;o.frequency.value=520;o.start();o.stop(ac.currentTime+.06);}catch(e){}}
+addEventListener('keydown',e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],KeyW:[0,-1],KeyS:[0,1],KeyA:[-1,0],KeyD:[1,0]}[e.code];if(m&&(m[0]!==-dir.x||m[1]!==-dir.y))dir={x:m[0],y:m[1]};});
+function step(){const h={x:(snake[0].x+dir.x+N)%N,y:(snake[0].y+dir.y+N)%N};if(snake.some(s=>s.x===h.x&&s.y===h.y)){snake=[{x:8,y:8}];score=0;}else{snake.unshift(h);if(h.x===food.x&&h.y===food.y){score++;beep();food={x:Math.floor(Math.random()*N),y:Math.floor(Math.random()*N)};if(score>best){best=score;localStorage.setItem('snake-best',best);}}else snake.pop();}
+document.getElementById('score').textContent=score;document.getElementById('best').textContent=best;}
+function frame(t){acc+=t-last;last=t;while(acc>110){acc-=110;step();}g.fillStyle='#000';g.fillRect(0,0,320,320);g.fillStyle='#e33';g.fillRect(food.x*S,food.y*S,S-2,S-2);g.fillStyle='#4e4';snake.forEach(s=>g.fillRect(s.x*S,s.y*S,S-2,S-2));requestAnimationFrame(frame);}
+requestAnimationFrame(frame);window.__snake=()=>({score,len:snake.length,dir});
+console.log('snake listo');
+</script></body></html>

@@ -1,4 +1,4 @@
-# Gorbus Engine [v3.2.0] — Release
+# Gorbus Engine [v3.3.0] — Release
 
 Editor web para desarrollar juegos 2D y 3D con Three.js, Rapier y scripts Luau. Esta entrega amplía la base GE 1.0.4.
 
@@ -104,7 +104,7 @@ Los scripts Luau pueden crear paneles, textos y botones responsive en el viewpor
 
 La API usa texto plano y una lista permitida de estilos. Es una primera capa **2D screen-space**: todavía no hay un editor visual completo ni botones/paneles interactivos anclados al mundo 3D. Consulta `docs/GE_3.0.0_PREVIEW.md`.
 
-## Gorbus Engine 3.2.0 — galería depurada
+## Gorbus Engine 3.3.0 — galería depurada
 
 - Se eliminan del catálogo y del código generador las diez plantillas añadidas en 3.1.0; se conservan las plantillas originales del editor.
 - Se retiran también sus constructores de escena y estilos de miniatura para no dejar código muerto.
@@ -112,7 +112,7 @@ La API usa texto plano y una lista permitida de estilos. Es una primera capa **2
 - Las tarjetas conservan proporción panorámica y muestran descripciones con texto más legible.
 - Se mantienen la barra lateral, Nueva experiencia, la biblioteca de proyectos, las portadas PNG/JPG y la importación `.gorbus`.
 
-Consulta `docs/GE_3.2.0_RELEASE.md` para el alcance y las pruebas.
+Consulta `docs/GE_3.3.0_RELEASE.md` para el alcance y las pruebas.
 
 ## Ejecutar localmente
 
@@ -154,3 +154,8 @@ Para Vercel: instalación `npm install`, build `npm run build`, directorio de sa
 ## Estado de validación
 
 Las comprobaciones estáticas del código fuente y los generadores de proyecto se ejecutan mediante `npm run check:static`. El build Vite y la ejecución interactiva deben realizarse después de instalar dependencias en el entorno de despliegue. El smoke test Play Test se ejecuta dentro del editor; no puede sustituirse por una comprobación estática del ZIP.
+
+
+## GE 3.3.0 — Juegos HTML importables
+
+Importa un `.html`, una carpeta o un `.zip` y ejecútalo con su HTML/CSS/JS originales (Canvas, WebGL, audio, teclado/ratón/mando, `localStorage`), dentro de un iframe aislado. Detalles, compatibilidad y limitaciones: [`docs/HTML_RUNTIME.md`](docs/HTML_RUNTIME.md). Pruebas: `npm run check` y `npm run test:html`.

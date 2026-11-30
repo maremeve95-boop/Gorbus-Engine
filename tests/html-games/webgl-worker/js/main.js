@@ -1,0 +1,11 @@
+const gl=document.getElementById('gl').getContext('webgl');
+const vs=gl.createShader(gl.VERTEX_SHADER);gl.shaderSource(vs,'attribute vec2 p;attribute vec2 u;varying vec2 v;uniform float a;void main(){float c=cos(a),s=sin(a);gl_Position=vec4(c*p.x-s*p.y,s*p.x+c*p.y,0,1);v=u;}');gl.compileShader(vs);
+const fs=gl.createShader(gl.FRAGMENT_SHADER);gl.shaderSource(fs,'precision mediump float;varying vec2 v;uniform sampler2D t;void main(){gl_FragColor=texture2D(t,v);}');gl.compileShader(fs);
+const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);gl.useProgram(pr);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-.9,-.9,0,0, .9,-.9,4,0, 0,.9,2,4]),gl.STATIC_DRAW);
+const lp=gl.getAttribLocation(pr,'p'),lu=gl.getAttribLocation(pr,'u');gl.enableVertexAttribArray(lp);gl.enableVertexAttribArray(lu);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,16,0);gl.vertexAttribPointer(lu,2,gl.FLOAT,false,16,8);
+const tex=gl.createTexture();let texReady=false;const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);texReady=true;};im.src='assets/tex.png';
+let ang=0,workerAns=null,ticks=0;
+const w=new Worker('js/worker.js');w.onmessage=e=>{workerAns=e.data;};w.postMessage({n:10});
+function f(){ang+=.02;ticks++;gl.clearColor(.05,.05,.1,1);gl.clear(gl.COLOR_BUFFER_BIT);if(texReady){gl.uniform1f(gl.getUniformLocation(pr,'a'),ang);gl.drawArrays(gl.TRIANGLES,0,3);}requestAnimationFrame(f);}f();
+window.__gl=()=>({texReady,workerAns,ticks,err:gl.getError(),perfNow:performance.now()});

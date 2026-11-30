@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#202124" />
+  <meta name="gorbus-engine-version" content="3.3.0" />
+  <meta name="description" content="Gorbus Engine 3.3.0 — editor 2D/3D con física Rapier, Luau, juegos HTML importables, biblioteca de experiencias y plantillas." />
+  <title>Gorbus Engine 3.3.0</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237c5cff'/%3E%3Cpath d='M24 28h52v14H40v16h30v14H24z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+
+</head>
+<body>
+  <div id="bootError" class="boot-error hidden" role="alert" aria-live="assertive">
+    <div class="boot-error-card">
+      <strong>Gorbus no pudo iniciar</strong>
+      <p id="bootErrorMessage">Ha ocurrido un error al cargar el motor.</p>
+      <small>Comprueba que has desplegado la carpeta del proyecto con Vercel y que la instalación de dependencias terminó correctamente.</small>
+      <button id="bootErrorDismiss" type="button">Cerrar aviso</button>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const show = (message) => {
+        const panel = document.getElementById('bootError');
+        const text = document.getElementById('bootErrorMessage');
+        if (panel && text) { text.textContent = String(message || 'Error desconocido'); panel.classList.remove('hidden'); }
+      };
+      window.__gorbusShowBootError = show;
+      window.addEventListener('error', (event) => {
+        const message = event?.message || event?.error?.message || 'No se pudo cargar un módulo del motor.';
+        if (message) show(message);
+      }, true);
+      window.addEventListener('unhandledrejection', (event) => {
+        const reason = event?.reason;
+        show(reason?.message || String(reason || 'Error asíncrono al iniciar.'));
+      });
+      document.addEventListener('click', (event) => {
+        if (event.target?.id === 'bootErrorDismiss') document.getElementById('bootError')?.classList.add('hidden');
+      });
+    })();
+  </script>
+  <section id="startScreen" class="start-screen" aria-label="Inicio de Gorbus Engine">
+    <header class="start-topbar">
+      <div class="start-brand"><div class="brand-mark">G</div><div><strong>GORBUS</strong><span>ENGINE</span></div></div>
+      <nav class="start-nav" aria-label="Navegación inicial">
+        <button class="start-nav-link active" data-home-tab="home">Inicio</button>
+        <button class="start-nav-link" data-home-tab="projects">Mis proyectos</button>
+        <button class="start-nav-link" data-home-tab="templates">Plantillas</button><button class="start-nav-link" data-home-tab="recent">Recientes</button><button class="start-nav-link" data-home-tab="archive">Archivo</button>
+      </nav>
+      <div class="start-top-actions">
+        <button class="start-open-btn" id="homeOpenFile">↥ <span>Abrir proyecto</span></button>
+        <button class="start-create-btn" id="homeNewProject">＋ Nuevo proyecto</button>
+      </div>
+    </header>
+    <div class="start-layout">
+      <aside class="start-sidebar">
+        <div class="sidebar-label">ESPACIO DE TRABAJO</div>
+        <button class="start-side-link active" data-home-tab="home"><span>⌂</span> Inicio</button>
+        <button class="start-side-link" data-home-tab="projects"><span>▣</span> Mis proyectos</button>
+        <button class="start-side-link" data-home-tab="templates"><span>▦</span> Plantillas</button><button class="start-side-link" data-home-tab="recent"><span>◷</span> Recientes</button><button class="start-side-link" data-home-tab="archive"><span>▤</span> Archivo <b id="homeArchiveCount">0</b></button>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-label">RECURSOS</div>
+        <button type="button" class="start-resource" id="startGuideResource"><span class="resource-dot purple"></span><div><strong>Aprende Gorbus</strong><small>Guías y primeros pasos</small></div></button>
+        <button type="button" class="start-resource" id="docsResource"><span class="resource-dot mint"></span><div><strong>Documentación</strong><small>API, Luau y componentes</small></div></button>
+        <div class="sidebar-bottom"><span class="status-dot"></span> Gorbus Engine <span class="start-version">3.3.0</span></div>
+      </aside>
+      <main class="start-main">
+        <section id="homeViewHome" class="home-view">
+          <div class="home-welcome-row"><div><div class="eyebrow">TU ESPACIO DE CREACIÓN</div><h1>¿Qué vamos a crear?</h1><p>Empieza un proyecto nuevo o continúa donde lo dejaste.</p></div><div class="welcome-chip"><span class="welcome-chip-dot"></span> Editor listo para usar</div></div>
+          <div class="home-hero">
+            <div class="hero-copy"><span class="hero-kicker">GORBUS ENGINE · 3.3.0</span><h2>De una idea a un mundo<br><em>jugable.</em></h2><p>Crea juegos 2D y 3D, programa con Luau y prueba tus juegos desde el navegador.</p><button id="heroCreateProject" class="hero-button">＋ Crear proyecto <span>→</span></button></div>
+            <div class="hero-art" aria-hidden="true"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-cube cube-back"></div><div class="hero-cube cube-main"></div><div class="hero-cube cube-front"></div><div class="hero-ground"></div><span class="hero-art-tag tag-luau">λ LUAU</span><span class="hero-art-tag tag-3d">◈ 3D</span></div>
+          </div>
+          <div class="start-section-head"><div><h2>Empezar con una plantilla</h2><p>Elige una base y personalízala a tu manera.</p></div><button class="text-action" data-home-tab="templates">Ver todas <span>→</span></button></div>
+          <div class="template-grid home-template-grid">
+            <button class="template-card" data-template="baseplate"><div class="template-art art-baseplate"><span class="art-cube"></span><span class="art-platform"></span><span class="art-sun"></span></div><div class="template-card-info"><div><strong>Baseplate 3D</strong><small>Un mundo vacío para empezar.</small></div><span class="template-type">3D</span></div></button>
+            <button class="template-card" data-template="physics"><div class="template-art art-physics"><span class="physics-ball"></span><span class="physics-block block-a"></span><span class="physics-block block-b"></span><span class="physics-floor"></span></div><div class="template-card-info"><div><strong>Laboratorio físico</strong><small>Prueba gravedad y colisiones.</small></div><span class="template-type">3D</span></div></button>
+            <button class="template-card" data-template="fps"><div class="template-art art-fps"><span class="fps-crosshair">＋</span><span class="fps-floor"></span></div><div class="template-card-info"><div><strong>Primera persona</strong><small>Cápsula real y cámara FPS.</small></div><span class="template-type">3D</span></div></button><button class="template-card" data-template="platformer"><div class="template-art art-platformer"><span class="platform p1"></span><span class="platform p2"></span><span class="platform p3"></span><span class="platform-player"></span></div><div class="template-card-info"><div><strong>Plataformas</strong><small>Un escenario con saltos.</small></div><span class="template-type">3D</span></div></button>
+            <button class="template-card" data-template="empty"><div class="template-art art-empty"><span class="empty-cross">＋</span><span class="empty-grid"></span></div><div class="template-card-info"><div><strong>Escena vacía</strong><small>Solo lo esencial.</small></div><span class="template-type">3D</span></div></button>
+          </div>
+          <div class="start-section-head recent-head"><div><h2>Proyectos recientes</h2><p>Tus creaciones guardadas en este navegador.</p></div><button class="text-action" data-home-tab="projects">Ver proyectos <span>→</span></button></div>
+          <div id="recentProjectGrid" class="recent-project-grid"><div class="recent-empty"><span>▣</span><strong>Aún no hay proyectos</strong><small>Crea tu primer mundo para verlo aquí.</small></div></div>
+        </section>
+        <section id="homeViewProjects" class="home-view hidden">
+          <div class="home-welcome-row"><div><div class="eyebrow">BIBLIOTECA DE JUEGOS</div><h1>Mis juegos</h1><p>Capturas reales de tus proyectos, portadas personalizadas y acceso rápido.</p></div><div class="library-toolbar"><input id="projectLibrarySearch" type="search" placeholder="Buscar proyectos…" aria-label="Buscar proyectos"><button class="hero-button compact" id="projectsCreateProject">＋ Nuevo proyecto</button></div></div>
+          <div id="allProjectGrid" class="all-project-grid"><div class="recent-empty"><span>▣</span><strong>No hay proyectos todavía</strong><small>Cuando guardes una creación aparecerá aquí.</small></div></div>
+        </section>
+        <section id="homeViewRecent" class="home-view hidden"><div class="home-welcome-row"><div><div class="eyebrow">ACTIVIDAD</div><h1>Recientes</h1><p>Continúa trabajando en tus mundos más recientes.</p></div></div><div id="recentAllProjectGrid" class="all-project-grid"></div></section>
+        <section id="homeViewArchive" class="home-view hidden"><div class="home-welcome-row"><div><div class="eyebrow">BIBLIOTECA</div><h1>Archivo</h1><p>Proyectos archivados, listos para restaurar.</p></div></div><div id="archiveProjectGrid" class="all-project-grid"></div></section>
+        <section id="homeViewTemplates" class="home-view hidden">
+          <div class="home-welcome-row"><div><div class="eyebrow">PUNTO DE PARTIDA</div><h1>Explorar plantillas</h1><p>Elige una estructura inicial para tu próximo juego.</p></div></div>
+          <div class="template-grid templates-page-grid">
+            <button class="template-card" data-template="baseplate"><div class="template-art art-baseplate"><span class="art-cube"></span><span class="art-platform"></span><span class="art-sun"></span></div><div class="template-card-info"><div><strong>Baseplate 3D</strong><small>Suelo, cubo inicial y luz.</small></div><span class="template-type">3D</span></div></button>
+            <button class="template-card" data-template="physics"><div class="template-art art-physics"><span class="physics-ball"></span><span class="physics-block block-a"></span><span class="physics-block block-b"></span><span class="physics-floor"></span></div><div class="template-card-info"><div><strong>Laboratorio físico</strong><small>Objetos dinámicos y colisiones.</small></div><span class="template-type">3D</span></div></button>
+            <button class="template-card" data-template="fps"><div class="template-art art-fps"><span class="fps-crosshair">＋</span><span class="fps-floor"></span></div><div class="template-card-info"><div><strong>Primera persona</strong><small>Cápsula real y cámara FPS.</small></div><span class="template-type">3D</span></div></button><button class="template-card" data-template="platformer"><div class="template-art art-platformer"><span class="platform p1"></span><span class="platform p2"></span><span class="platform p3"></span><span class="platform-player"></span></div><div class="template-card-info"><div><strong>Plataformas</strong><small>Plataformas y personaje inicial.</small></div><span class="template-type">3D</span></div></button>
+            <button class="template-card" data-template="empty"><div class="template-art art-empty"><span class="empty-cross">＋</span><span class="empty-grid"></span></div><div class="template-card-info"><div><strong>Escena vacía</strong><small>Sin objetos de juego.</small></div><span class="template-type">3D</span></div></button><button class="template-card" data-template="2d-platformer"><div class="template-art art-platformer"><span class="platform p1"></span><span class="platform p2"></span><span class="platform p3"></span><span class="platform-player"></span></div><div class="template-card-info"><div><strong>Plataformas 2D</strong><small>Plano XY, personaje y física lateral.</small></div><span class="template-type">2D</span></div></button><button class="template-card" data-template="2d-empty"><div class="template-art art-empty"><span class="empty-cross">＋</span><span class="empty-grid"></span></div><div class="template-card-info"><div><strong>Escena vacía 2D</strong><small>Lienzo ortográfico en XY.</small></div><span class="template-type">2D</span></div></button>
+          </div>
+        </section>
+      </main>
+      <aside class="start-right-rail">
+        <div class="rail-card rail-tips"><div class="rail-card-top"><span class="rail-icon">✦</span><span class="rail-label">PRIMEROS PASOS</span></div><h3>Tu primer juego empieza aquí.</h3><p>Aprende a colocar objetos, añadir física y crear scripts con Luau.</p><button id="railStartGuide" class="rail-link">Ver guía rápida →</button></div>
+        <div class="rail-card rail-status"><div class="rail-card-top"><span class="rail-icon mint-icon">◉</span><span class="rail-label">ESTADO DEL MOTOR</span></div><div class="engine-status"><span class="engine-status-dot"></span><strong>Editor 2D/3D</strong><small>Disponible</small></div><div class="engine-status"><span class="engine-status-dot"></span><strong>Rapier Physics</strong><small>Al iniciar Play</small></div><div class="engine-status"><span class="engine-status-dot"></span><strong>Luau Runtime</strong><small>WebAssembly</small></div></div>
+        <div class="rail-card rail-shortcuts"><div class="rail-label">ATAJOS</div><div><span>Crear proyecto</span><kbd>Ctrl</kbd><kbd>N</kbd></div></div>
+      </aside>
+    </div>
+  </section>
+  <div id="gorbusIntro" class="gorbus-intro" role="dialog" aria-modal="true"><div class="gorbus-intro-orbit"></div><div class="gorbus-intro-card"><div class="gorbus-intro-mark">G</div><div class="eyebrow">GORBUS ENGINE · 3.3.0</div><h1>Construye mundos.<br><em>Da vida a tus ideas.</em></h1><p>Editor 2D/3D, física Rapier, scripts Luau, herramientas de diseño de mundos y Gorbus AI para ayudarte a construir y portar tus juegos.</p><div class="gorbus-intro-actions"><label><input id="gorbusIntroNever" type="checkbox"> No volver a mostrar</label><button id="gorbusIntroContinue" type="button">Empezar a crear →</button></div></div></div>
+  <div id="homeCreateBackdrop" class="home-modal-backdrop hidden">
+    <div class="home-create-modal" role="dialog" aria-modal="true" aria-labelledby="homeCreateTitle">
+      <div class="home-create-head"><div><span class="eyebrow">NUEVO PROYECTO</span><h2 id="homeCreateTitle">Prepara tu espacio</h2></div><button id="homeCreateClose" class="home-modal-close" aria-label="Cerrar">×</button></div>
+      <label for="homeProjectName">Nombre del proyecto</label><input id="homeProjectName" maxlength="48" value="Mi primer juego" />
+      <div class="chosen-template-row"><div id="chosenTemplateArt" class="chosen-template-art art-baseplate"><span class="art-cube"></span><span class="art-platform"></span><span class="art-sun"></span></div><div><strong id="chosenTemplateName">Baseplate 3D</strong><small id="chosenTemplateDescription">Una base limpia para empezar a crear.</small></div></div>
+      <div class="home-create-actions"><button id="homeCreateCancel" class="start-open-btn">Cancelar</button><button id="homeCreateConfirm" class="start-create-btn">Crear proyecto <span>→</span></button></div>
+    </div>
+  </div>
+  <div class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark">G</div>
+        <div class="brand-words"><strong>GORBUS</strong><span>ENGINE</span></div>
+      </div>
+      <button class="editor-home-btn" id="homeBtn" title="Volver al inicio">⌂</button>
+      <div class="top-divider"></div>
+      <button class="project-name" id="projectName" title="Renombrar proyecto">My First Project <span class="tiny-chevron">⌄</span></button>
+      <nav class="main-menu" aria-label="Menú principal">
+        <button data-menu="file">Archivo</button><button data-menu="edit">Editar</button><button data-menu="object">Objeto</button><button data-menu="view">Ver</button><button data-menu="window">Ventana</button><button data-menu="help">Ayuda</button>
+      </nav>
+      <div class="top-actions">
+        <span class="save-state" id="saveState"><i></i> Guardado</span>
+        <button class="icon-button" id="saveBtn" title="Guardar escena (Ctrl+S)">▣</button>
+        <button class="icon-button" id="openBtn" title="Abrir escena">↥</button>
+        <button class="avatar" title="Gorbus Engine">G</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="tool-group studio-tool-group">
+        <button class="tool-btn active" data-tool="select" title="Seleccionar (Q)"><span>↖</span><small>Seleccionar</small><kbd>Q</kbd></button>
+        <button class="tool-btn" data-tool="translate" title="Mover (W)"><span>✥</span><small>Mover</small><kbd>W</kbd></button>
+        <button class="tool-btn" data-tool="scale" title="Escalar (R)"><span>⤢</span><small>Escalar</small><kbd>R</kbd></button>
+        <button class="tool-btn" data-tool="rotate" title="Rotar (E)"><span>⟳</span><small>Rotar</small><kbd>E</kbd></button>
+      </div>
+      <div class="toolbar-divider"></div>
+      <button class="toolbar-action" id="addObjectBtn"><span class="plus">＋</span> Crear objeto <span class="tiny-chevron">⌄</span></button>
+      <div class="toolbar-spacer"></div>
+      <div class="play-controls studio-play-controls">
+        <span class="play-mode-label">TEST</span>
+        <button id="playBtn" class="play-btn" title="Entrar en modo Play"><span>▶</span> Play</button>
+        <button id="pauseBtn" class="pause-btn" title="Pausar" disabled>Ⅱ</button>
+        <button id="stopBtn" class="stop-btn" title="Detener" disabled>■</button>
+      </div>
+      <button class="toolbar-action physics-test-btn" id="physicsTestBtn" title="Crear una prueba de física y ejecutarla">⚡ Test físico</button>
+      <div class="toolbar-divider"></div>
+      <button class="toolbar-action gorbus-ai-button" id="gorbusAiOpen" title="Abrir Gorbus AI · NVIDIA Nemotron 3 Ultra en Puter">✦ Gorbus AI</button><button class="toolbar-action" id="focusBtn" title="Enfocar selección (F)">◎ Enfocar</button>
+      <button class="toolbar-action view-menu" id="viewBtn">Vista <span class="tiny-chevron">⌄</span></button>
+    </div>
+
+    <main class="workspace">
+      <aside class="left-panel panel toolbox-panel">
+        <div class="panel-heading"><div><span class="panel-icon">▦</span><strong>Toolbox</strong></div><button class="subtle-icon" id="toolboxImportBtn" title="Importar modelo 3D">＋</button></div>
+        <div class="toolbox-tabs" role="tablist" aria-label="Categorías de Toolbox">
+          <button class="toolbox-tab active" data-toolbox-filter="primitives">Partes</button>
+          <button class="toolbox-tab" data-toolbox-filter="lights">Luces</button>
+          <button class="toolbox-tab" data-toolbox-filter="assets">Assets</button>
+        </div>
+        <div class="toolbox-search"><span>⌕</span><input id="toolboxSearch" type="search" placeholder="Buscar herramientas…" aria-label="Buscar en Toolbox" /></div>
+        <div class="toolbox-section-title"><span>ELEMENTOS</span><small id="toolboxItemCount">6</small></div>
+        <div class="toolbox-grid" id="toolboxGrid">
+          <button class="toolbox-item" data-toolbox-category="primitives" data-toolbox-label="Cubo" data-primitive="cube"><span class="toolbox-preview preview-cube">◈</span><strong>Cubo</strong><small>Part</small></button>
+          <button class="toolbox-item" data-toolbox-category="primitives" data-toolbox-label="Esfera" data-primitive="sphere"><span class="toolbox-preview preview-sphere">●</span><strong>Esfera</strong><small>Ball</small></button>
+          <button class="toolbox-item" data-toolbox-category="primitives" data-toolbox-label="Plano" data-primitive="plane"><span class="toolbox-preview preview-plane">▱</span><strong>Plano</strong><small>Surface</small></button>
+          <button class="toolbox-item" data-toolbox-category="primitives" data-toolbox-label="Cilindro" data-primitive="cylinder"><span class="toolbox-preview preview-cylinder">⬭</span><strong>Cilindro</strong><small>Part</small></button>
+          <button class="toolbox-item" data-toolbox-category="primitives" data-toolbox-label="Cápsula" data-primitive="capsule"><span class="toolbox-preview preview-capsule">▯</span><strong>Cápsula</strong><small>Part</small></button>
+          <button class="toolbox-item" data-toolbox-category="primitives" data-toolbox-label="Cono" data-primitive="cone"><span class="toolbox-preview preview-cone">▲</span><strong>Cono</strong><small>Part</small></button>
+          <button class="toolbox-item" data-toolbox-category="lights" data-toolbox-label="Luz puntual" data-toolbox-action="light"><span class="toolbox-preview preview-light">☼</span><strong>Luz puntual</strong><small>Point Light</small></button>
+          <button class="toolbox-item" data-toolbox-category="lights" data-toolbox-label="Test físico" data-toolbox-action="physics"><span class="toolbox-preview preview-physics">⚡</span><strong>Test físico</strong><small>Rapier 3D</small></button>
+          <button class="toolbox-item" data-toolbox-category="assets" data-toolbox-label="Importar modelo" data-toolbox-action="import"><span class="toolbox-preview preview-model">⬡</span><strong>Importar modelo</strong><small>GLB / GLTF</small></button>
+          <button class="toolbox-item" data-toolbox-category="assets" data-toolbox-label="Nuevo script Luau" data-toolbox-action="script"><span class="toolbox-preview preview-luau">λ</span><strong>Nuevo script</strong><small>Luau</small></button><button class="toolbox-item" id="toolboxCrowdBake" data-toolbox-category="assets" data-toolbox-label="Crowd Bake 500"><span class="toolbox-preview">▥</span><strong>Crowd Bake</strong><small>500 instancias</small></button><button class="toolbox-item" data-toolbox-category="assets" data-toolbox-label="Árbol procedural" data-gorbus-asset="tree"><span class="toolbox-preview">♣</span><strong>Árbol</strong><small>Procedural</small></button><button class="toolbox-item" data-toolbox-category="assets" data-toolbox-label="Roca procedural" data-gorbus-asset="rock"><span class="toolbox-preview">◆</span><strong>Roca</strong><small>Procedural</small></button><button class="toolbox-item" data-toolbox-category="assets" data-toolbox-label="Caja procedural" data-gorbus-asset="crate"><span class="toolbox-preview">▣</span><strong>Caja</strong><small>Procedural</small></button><button class="toolbox-item" data-toolbox-category="assets" data-toolbox-label="Farola procedural" data-gorbus-asset="lamp"><span class="toolbox-preview">☼</span><strong>Farola</strong><small>Procedural</small></button><button class="toolbox-item" data-toolbox-category="assets" data-toolbox-label="Escaleras" data-gorbus-asset="stairs"><span class="toolbox-preview">▤</span><strong>Escaleras</strong><small>Procedural</small></button>
+        </div>
+        <div class="toolbox-empty hidden" id="toolboxEmpty">No hay elementos que coincidan.</div>
+        <div class="toolbox-foot"><span class="status-dot"></span> Toolbox local <span>·</span> Importa modelos al viewport</div>
+      </aside>
+
+      <section class="center-panel">
+        <div class="viewport-header">
+          <div class="viewport-tabs"><button class="viewport-tab active">◈ Escena</button><button class="viewport-tab" id="gameTab">▷ Juego</button></div>
+          <div class="viewport-tools"><span class="viewport-label">PERSPECTIVA · 3D</span><button id="webUIBuilderBtn" class="mini-toggle" title="Constructor de interfaz Web">UI</button><button id="webPreviewBtn" class="mini-toggle" title="Vista previa de Web/index.html">▣</button><button id="mode2dBtn" class="mode-switch" type="button" title="Cambiar a proyecto 2D">2D</button><button id="mode3dBtn" class="mode-switch active" type="button" title="Cambiar a proyecto 3D">3D</button><button id="gridToggle" class="mini-toggle active" title="Mostrar cuadrícula">▦</button><button id="statsToggle" class="mini-toggle" title="Mostrar estadísticas">⌁</button><button id="maximizeView" class="mini-toggle" title="Maximizar vista">⛶</button></div>
+        </div>
+        <div id="viewport" class="viewport">
+          <div class="viewport-background"></div>
+          <div class="view-gizmo" aria-hidden="true"><div class="gizmo-y">Y</div><div class="gizmo-x">X</div><div class="gizmo-z">Z</div><div class="gizmo-center"></div></div>
+          <div class="viewport-hud"><span class="hud-pill">● <b>SCENE</b></span><span class="hud-text">Arrastra para orbitar · Rueda para zoom</span></div>
+          <div id="playOverlay" class="play-overlay hidden"><span class="play-live-dot"></span> MODO PLAY <small>Vista previa de la escena</small></div>
+          <div id="dropHint" class="drop-hint hidden">Suelta aquí tu modelo 3D (.glb / .gltf)</div>
+          <div id="statsBadge" class="stats-badge hidden">FPS: <b id="fpsValue">60</b></div>
+          <div class="viewport-bottom-left"><span id="selectedLabel">Sin selección</span></div>
+          <div class="viewport-bottom-right"><span>GORBUS ENGINE</span><span class="version-tag">GE 3.3.0</span></div>
+        </div>
+        <div class="viewport-footer"><span><kbd>Alt</kbd> + ratón: orbitar</span><span><kbd>F</kbd>: enfocar</span><span><kbd>Del</kbd>: eliminar</span><span class="footer-spacer"></span><span id="coordinateReadout">X 0.00&nbsp;&nbsp; Y 0.00&nbsp;&nbsp; Z 0.00</span></div>
+        <section class="bottom-panel panel" id="bottomPanel">
+          <div class="bottom-tabs"><button class="bottom-tab active" data-bottom="project">▰ Proyecto</button><button class="bottom-tab" data-bottom="console">⌘ Consola <span class="console-count" id="consoleCount">0</span></button><button class="bottom-tab" data-bottom="scripts">⌘ Luau Scripts</button><div class="bottom-spacer"></div><button class="subtle-icon" id="collapseBottom" title="Contraer panel">⌄</button></div>
+          <div class="bottom-content" id="projectContent">
+            <div class="project-tree"><div class="asset-folder selected">▾ <span class="folder-icon">▰</span> Assets</div><div class="asset-item">　<span class="file-icon">◈</span> Scenes</div><div class="asset-item indent-2">　　 <span class="scene-file">▧</span> Sample Scene <small>SCENE</small></div><div class="asset-item">　<span class="folder-icon">▰</span> Materials</div><div class="asset-item">　<span class="folder-icon">▰</span> Models</div><div class="asset-item">　<span class="folder-icon">▰</span> Scripts</div><div class="asset-item indent-2">　　 <span class="luau-icon">λ</span> main.luau <small>SCRIPT</small></div></div>
+            <div class="asset-inspector"><div class="asset-preview"><div class="asset-preview-cube">◈</div></div><div><strong>Assets</strong><p>Los recursos de tu proyecto aparecerán aquí.</p><span class="asset-hint">Arrastra modelos 3D al viewport para importarlos.</span></div></div>
+            <div class="project-actions"><button id="importModelBtn">＋ Importar modelo</button><button id="newMaterialBtn">◈ Nuevo material</button></div>
+          </div>
+          <div class="bottom-content console-content hidden" id="consoleContent"><div id="consoleLines" class="console-lines"><div class="console-line muted">Gorbus Engine iniciado. Listo para crear.</div></div><button id="clearConsole" class="clear-console">Limpiar</button></div>
+          <div class="bottom-content scripts-content hidden" id="scriptsContent">
+            <div class="script-toolbar"><div class="script-file"><span class="luau-icon">λ</span><strong id="scriptWindowFileName">main.luau</strong><small id="luaStatus">Preparando Luau…</small></div><div class="script-actions"><button id="scriptNewFileBtn" title="Crear nueva ventana de código">＋ Ventana</button><button id="scriptResetBtn" title="Restaurar ejemplo">Restaurar</button><button id="scriptOpenBtn">Abrir .luau</button><button id="scriptDownloadBtn">Descargar</button><button id="scriptSaveBtn">Guardar</button><button id="scriptRunBtn" class="script-run">▶ Ejecutar</button></div></div>
+            <div id="scriptDocumentTabs" class="script-document-tabs"></div><div id="scriptEditorShell" class="script-editor-shell"><div id="luaLineNumbers" class="script-line-numbers">1</div><pre id="luaHighlight" class="script-highlight" aria-hidden="true"></pre><textarea id="luaEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Editor de scripts Luau"></textarea></div>
+            <div class="script-hint">LUAU API: <code>Gorbus.log()</code> · <code>Gorbus.move()</code> · <code>Gorbus.applyImpulse()</code> · <code>Gorbus.isKeyDown()</code> · <code>onStart()</code> · <code>onUpdate(dt: number)</code></div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="right-panel panel studio-right-panel">
+        <section class="explorer-pane">
+          <div class="panel-heading"><div><span class="panel-icon">☷</span><strong>Explorer</strong></div><button class="subtle-icon" id="hierarchyAdd" title="Crear objeto">＋</button></div>
+          <div class="hierarchy-tools"><div class="search-wrap"><span>⌕</span><input id="hierarchySearch" placeholder="Buscar objetos…" /></div></div>
+          <div class="scene-root"><span class="scene-cube">▣</span><span id="sceneRootName">Workspace</span><span class="scene-count" id="sceneCount">3</span></div>
+          <div id="hierarchyList" class="hierarchy-list"></div>
+          <div class="left-footer"><span class="status-dot"></span> Escena <span class="footer-muted">·</span> <span id="objectCount">3 objetos</span></div>
+        </section>
+        <section class="properties-pane">
+        <div class="panel-heading"><div><span class="panel-icon">☷</span><strong>Inspector</strong></div><button class="subtle-icon" id="inspectorMenu" title="Opciones">•••</button></div>
+        <div id="inspectorEmpty" class="inspector-empty"><div class="empty-icon">◫</div><strong>Nada seleccionado</strong><p>Selecciona un objeto en la escena o en la jerarquía para ver sus propiedades.</p></div>
+        <div id="inspectorContent" class="inspector-content hidden">
+          <div class="object-title-row"><div id="objectIcon" class="object-type-icon">◈</div><div class="object-title-fields"><input id="objectName" class="object-name-input" value="Cube" /><span id="objectType" class="object-type-label">MESH · BOX</span></div><label class="visibility-toggle" title="Visible"><input id="objectVisible" type="checkbox" checked /><span>◉</span></label></div>
+          <div class="inspector-section"><button class="section-heading"><span>⌖</span> Transform <span class="section-chevron">⌄</span></button><div class="transform-body">
+            <div class="transform-row"><span class="axis-icon axis-x">X</span><label>Position</label><div class="triplet"><input id="posX" type="number" step="0.1" /><input id="posY" type="number" step="0.1" /><input id="posZ" type="number" step="0.1" /></div></div>
+            <div class="transform-row"><span class="axis-icon axis-r">↻</span><label>Rotation</label><div class="triplet"><input id="rotX" type="number" step="1" /><input id="rotY" type="number" step="1" /><input id="rotZ" type="number" step="1" /></div></div>
+            <div class="transform-row"><span class="axis-icon axis-s">↗</span><label>Scale</label><div class="triplet"><input id="scaleX" type="number" step="0.1" /><input id="scaleY" type="number" step="0.1" /><input id="scaleZ" type="number" step="0.1" /></div></div>
+          </div></div>
+          <div class="inspector-section"><button class="section-heading"><span>◈</span> Mesh Renderer <span class="section-chevron">⌄</span></button><div class="component-body"><div class="property-row"><label>Material</label><button class="material-chip" id="materialButton"><span class="material-swatch"></span> Default Material <span>⌄</span></button></div><div class="property-row"><label>Color</label><div class="color-field"><input type="color" id="materialColor" value="#8b78ff" /><span id="colorHex">#8B78FF</span></div></div><div class="property-row"><label>Roughness</label><input id="roughness" class="range-input" type="range" min="0" max="1" step="0.05" value="0.55" /><span id="roughnessValue" class="range-value">0.55</span></div></div></div>
+          <div class="inspector-section"><button class="section-heading"><span>⚙</span> Componentes <span class="section-chevron">⌄</span></button><div class="component-list" id="componentList"><div class="component-tag"><span>◈</span> Mesh Filter <small>●</small></div><div class="component-tag"><span>▧</span> Mesh Renderer <small>●</small></div></div><div id="physicsSettings" class="physics-settings hidden"><div class="physics-settings-title">FÍSICA · RAPIER 3D</div><div class="property-row"><label>Cuerpo</label><select id="bodyType"><option value="dynamic">Dinámico</option><option value="fixed">Estático</option><option value="kinematic">Kinematic</option></select></div><div class="property-row"><label>Fricción</label><input id="physicsFriction" class="range-input" type="range" min="0" max="2" step="0.05" value="0.7"><span id="frictionValue" class="range-value">0.70</span></div><div class="property-row"><label>Rebote</label><input id="physicsRestitution" class="range-input" type="range" min="0" max="1" step="0.05" value="0.15"><span id="restitutionValue" class="range-value">0.15</span></div></div><button class="add-component" id="addComponentBtn">＋ Añadir componente</button></div><div class="inspector-section ge200-object-script"><button class="section-heading"><span>λ</span> Script del objeto <span class="section-chevron">⌄</span></button><div class="component-body"><div class="ge200-script-meta"><span id="objectScriptPath">Sin script asignado</span><span id="objectScriptStatus">Añade un script individual</span></div><textarea id="objectScriptEditor" rows="7" spellcheck="false" placeholder="function onStart()
+    Gorbus.log("Hola desde este objeto")
+end
+
+function onUpdate(dt)
+end"></textarea><button id="saveObjectScriptBtn" class="add-component" type="button">Guardar script del objeto</button></div></div><div class="inspector-section ge200-tools"><button class="section-heading"><span>◈</span> Herramientas equipadas <span class="section-chevron">⌄</span></button><div class="component-body"><div id="objectToolList" class="ge200-tool-list">Sin herramientas equipadas</div><div class="ge200-tool-row"><select id="toolTypeSelect"><option value="flashlight">Linterna</option><option value="scanner">Escáner</option><option value="jetpack">Mochila propulsora</option><option value="dash-boots">Botas de impulso</option></select><button id="addToolBtn" class="add-component" type="button">Equipar</button></div></div></div>
+        </div>
+        <div class="inspector-footer"><span>Gorbus Engine</span><span>Inspector</span></div>
+        </section>
+      </aside>
+    </main>
+    <div id="gorbusAiBackdrop" class="gorbus-ai-backdrop hidden" role="presentation">
+      <section id="gorbusAiWindow" class="gorbus-ai-window" role="dialog" aria-modal="true" aria-labelledby="gorbusAiTitle">
+        <header class="gorbus-ai-titlebar">
+          <div class="gorbus-ai-brand"><span class="gorbus-ai-mark">✦</span><div><strong id="gorbusAiTitle">GORBUS AI</strong><small>Asistente de Luau · Puter · modelo fijo</small></div></div>
+          <div class="gorbus-ai-window-actions"><span class="gorbus-ai-fixed-model">GRATIS · PUTER</span><button id="gorbusAiConnect" class="gorbus-ai-connect" type="button">Conectar Puter</button><button id="gorbusAiClose" title="Cerrar Gorbus AI" aria-label="Cerrar Gorbus AI">×</button></div>
+        </header>
+        <div class="gorbus-ai-body">
+          <section class="gorbus-ai-chat-column">
+            <div class="gorbus-ai-chat-head"><div><strong>Asistente de creación</strong><small>Describe lo que quieres construir en 2D o 3D.</small></div><span class="gorbus-ai-online" id="gorbusAiOnline"><i></i> PUTER</span></div>
+            <div id="gorbusAiMessages" class="gorbus-ai-messages" aria-live="polite">
+              <div class="gorbus-ai-message assistant"><span class="ai-message-avatar">✦</span><div><strong>Gorbus AI</strong><p>¡Hola! Puedo ayudarte a escribir scripts Luau para tu proyecto, crear mecánicas y corregir errores. Revisaré los objetos de tu escena y abriré los archivos propuestos en el espacio de código.</p><small>Consejo: pide una función concreta y dime cómo quieres controlarla.</small></div></div>
+            </div>
+            <div class="ge200-model-controls"><label>MODELO FIJO · GORBUS AI</label><strong id="gorbusAiModelName">NVIDIA Nemotron 3 Ultra 550B A55B</strong><code>nvidia/nemotron-3-ultra-550b-a55b:free</code><small id="gorbusAiModelCost">Variante gratuita de Puter · sujeta a cuotas y límites de cuenta.</small><small id="gorbusAiUsageText">Aún no hay uso registrado en esta sesión.</small></div><div class="gorbus-ai-suggestions"><button type="button" data-ai-prompt="Crea un juego de Pong 2D con dos palas, pelota, marcador y controles. Adáptalo a las capacidades reales de Gorbus y explica qué partes son una simulación 2.5D.">＋ Crear juego</button><button type="button" data-ai-prompt="Revisa mi main.luau, encuentra errores y propón una versión corregida.">⌕ Corregir script</button><button type="button" data-ai-prompt="Explícame cómo funciona el script principal de mi proyecto, paso a paso.">? Explicar código</button></div>
+            <form id="gorbusAiPromptForm" class="gorbus-ai-prompt-form">
+              <textarea id="gorbusAiPrompt" rows="3" maxlength="5000" placeholder="Ej.: Créame un juego de Pong con dos palas, una pelota y marcador…" aria-label="Petición para Gorbus AI"></textarea>
+              <div class="gorbus-ai-prompt-footer"><span>Enter para enviar · Shift + Enter para salto de línea</span><button id="gorbusHtmlPortBtn" type="button" class="gorbus-html-port-button">↥ Portar HTML</button><button id="gorbusAiSend" type="submit"><span>Enviar</span> ↑</button></div>
+            </form>
+            <div class="gorbus-ai-privacy-note">Gorbus solo usa modelos marcados como gratuitos y no cambia a modelos de pago. Los límites, cuotas de cuenta o servicios de Puter pueden seguir aplicándose.</div>
+          </section>
+          <section class="gorbus-ai-code-column">
+            <div class="gorbus-ai-code-head"><div><strong>Ventanas de código</strong><small id="gorbusAiCodeStatus">Los scripts aparecerán en ventanas para revisarlos antes de aplicarlos.</small></div><span class="ai-code-language">LUau</span></div>
+            <div id="gorbusAiFileTabs" class="gorbus-ai-file-tabs"><div class="ai-tabs-empty">Sin archivos abiertos</div></div>
+            <div class="gorbus-ai-code-editor-wrap">
+              <div id="gorbusAiCodeEmpty" class="gorbus-ai-code-empty"><span>⌘</span><strong>Tu espacio de código</strong><p>Cuando Gorbus AI termine, abrirá aquí una ventana por cada archivo y escribirá el código para que puedas revisarlo antes de aplicarlo.</p></div>
+              <textarea id="gorbusAiDraftEditor" class="gorbus-ai-draft-editor hidden" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Código propuesto por Gorbus AI"></textarea>
+            </div>
+            <div id="gorbusAiSteps" class="gorbus-ai-steps hidden"></div>
+            <footer class="gorbus-ai-code-footer"><span id="gorbusAiFileStatus">Nada pendiente</span><div><button id="gorbusAiTest" type="button">Probar juego</button><button id="gorbusAiDiscard" type="button" disabled>Descartar</button><button id="gorbusAiApply" class="ai-apply-button" type="button" disabled>Aplicar al proyecto</button></div></footer>
+          </section>
+        </div>
+      </section>
+    </div>
+    <div id="contextMenu" class="context-menu hidden"></div>
+    <input type="file" id="sceneFileInput" accept=".json,.gorbus" hidden /><input id="projectCoverInput" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" hidden><input id="gorbusHtmlPortInput" type="file" accept=".html,.htm,.css,.js,.json,text/html,text/css,application/javascript,application/json" multiple hidden>
+    <input type="file" id="luauFileInput" accept=".luau,.lua,.txt" hidden />
+    <input type="file" id="modelFileInput" accept=".glb,.gltf" hidden />
+    <div id="toast" class="toast hidden"></div>
+    <div id="modalBackdrop" class="modal-backdrop hidden"><div class="modal"><div class="modal-top"><strong id="modalTitle">Crear objeto</strong><button id="modalClose">✕</button></div><div id="modalBody" class="modal-body"></div><div class="modal-actions" id="modalActions"></div></div></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+
+<script type="module" src="/src/gorbus-enhancements.js"></script>
+
+<script type="module" src="/src/ge101.js"></script>
+</body>
+</html>

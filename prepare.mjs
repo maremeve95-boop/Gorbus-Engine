@@ -426,3 +426,10 @@ writeFileSync(htmlPath, html);
 writeFileSync(resolve('styles.css'), patchGE320CSS(readFileSync(resolve('styles.css'), 'utf8')));
 console.log('Gorbus Engine 3.2.0: curated 2D/3D gallery, template search and responsive launcher enabled.');
 
+// Gorbus Engine 3.3.0: import and run complete HTML games (original HTML/CSS/JS) inside an isolated runtime.
+const { patchGE330Main, patchGE330HTML } = await import('./scripts/ge-3.3-html-runtime.mjs');
+main = patchGE330Main(readFileSync(mainPath, 'utf8'));
+writeFileSync(mainPath, main);
+html = patchGE330HTML(readFileSync(htmlPath, 'utf8'));
+writeFileSync(htmlPath, html);
+console.log('Gorbus Engine 3.3.0: HTML game import and sandboxed runtime (Canvas, WebGL, audio, input, storage) enabled.');
