@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "engine": "Gorbus Engine 3.4.0",
+  "kind": "html",
+  "name": "Gorbus Sample Game",
+  "version": "1.0.0",
+  "exportedAt": "2026-12-01T08:50:55.172Z",
+  "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 0
+    },
+    {
+      "path": "PUBLICAR.md",
+      "bytes": 985
+    },
+    {
+      "path": "_headers",
+      "bytes": 78
+    },
+    {
+      "path": "assets/bg.png",
+      "bytes": 182
+    },
+    {
+      "path": "assets/jump.wav",
+      "bytes": 4444
+    },
+    {
+      "path": "assets/sprite.png",
+      "bytes": 165
+    },
+    {
+      "path": "css/style.css",
+      "bytes": 212
+    },
+    {
+      "path": "data/level1.json",
+      "bytes": 82
+    },
+    {
+      "path": "data/readme.txt",
+      "bytes": 15
+    },
+    {
+      "path": "index.html",
+      "bytes": 447
+    },
+    {
+      "path": "js/game.js",
+      "bytes": 1380
+    },
+    {
+      "path": "js/lib.js",
+      "bytes": 324
+    },
+    {
+      "path": "serve.mjs",
+      "bytes": 1312
+    }
+  ],
+  "entry": "index.html",
+  "thumbnail": null
+}

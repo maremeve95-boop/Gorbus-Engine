@@ -1,0 +1,14 @@
+{
+  "bundle": {
+    "android": {
+      "minSdkVersion": 24
+    }
+  },
+  "app": {
+    "windows": [
+      {
+        "fullscreen": true
+      }
+    ]
+  }
+}

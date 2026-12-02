@@ -1,0 +1,2 @@
+body{margin:0;background:#000 url("../assets/bg.png");display:grid;place-items:center;height:100vh}
+#frame{border:2px solid #345}canvas{display:block;image-rendering:pixelated;background:url('../assets/bg.png')}

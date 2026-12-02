@@ -1,4 +1,4 @@
-# Gorbus Engine [v3.3.0] — Release
+# Gorbus Engine [v3.4.0] — Release
 
 Editor web para desarrollar juegos 2D y 3D con Three.js, Rapier y scripts Luau. Esta entrega amplía la base GE 1.0.4.
 
@@ -103,6 +103,13 @@ El profiler mide estadísticas del renderer y no atribuye todavía CPU por siste
 Los scripts Luau pueden crear paneles, textos y botones responsive en el viewport con `Gorbus.uiCreatePanel`, `Gorbus.uiCreateText` y `Gorbus.uiCreateButton`. La posición y el tamaño se expresan como porcentajes de pantalla; se pueden modificar con `uiSetRect`, `uiSetText`, `uiSetVisible` y estilos limitados mediante `uiSetStyle`. Los clics se leen con `uiWasClicked`.
 
 La API usa texto plano y una lista permitida de estilos. Es una primera capa **2D screen-space**: todavía no hay un editor visual completo ni botones/paneles interactivos anclados al mundo 3D. Consulta `docs/GE_3.0.0_PREVIEW.md`.
+
+## GE 3.4.0 — Exportación, miniaturas y adjuntos de IA
+- **Archivo → Exportar juego**: Web (carpeta + ZIP, Vercel/Netlify/GitHub Pages) y proyectos Tauri 2 para Windows, macOS, Android e iOS. Ver `docs/EXPORT_GUIDE.md` y `docs/NATIVE_BUILDS.md`.
+- Miniaturas 16:9 persistentes, imagen personalizada y regeneración desde el juego.
+- Gorbus AI: varios archivos, carpetas, ZIP, `.gorbus` y proyecto actual, con confirmación antes de enviar.
+- Estado real de pruebas y límites conocidos: `docs/GE_3.4.0_RELEASE.md`.
+
 
 ## Gorbus Engine 3.3.0 — galería depurada
 

@@ -2,14 +2,15 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#202124" />
-  <meta name="gorbus-engine-version" content="3.3.0" />
-  <meta name="description" content="Gorbus Engine 3.3.0 — editor 2D/3D con física Rapier, Luau, juegos HTML importables, biblioteca de experiencias y plantillas." />
-  <title>Gorbus Engine 3.3.0</title>
+  <meta name="gorbus-engine-version" content="3.4.0" />
+  <meta name="description" content="Gorbus Engine 3.4.0 — editor 2D/3D con física Rapier, Luau, juegos HTML importables, biblioteca de experiencias y plantillas." />
+  <title>Gorbus Engine 3.4.0</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%237c5cff'/%3E%3Cpath d='M24 28h52v14H40v16h30v14H24z' fill='white'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 
+  <link rel="stylesheet" href="/src/ge34-ui.css" />
 </head>
 <body>
   <div id="bootError" class="boot-error hidden" role="alert" aria-live="assertive">
@@ -64,13 +65,13 @@
         <div class="sidebar-label">RECURSOS</div>
         <button type="button" class="start-resource" id="startGuideResource"><span class="resource-dot purple"></span><div><strong>Aprende Gorbus</strong><small>Guías y primeros pasos</small></div></button>
         <button type="button" class="start-resource" id="docsResource"><span class="resource-dot mint"></span><div><strong>Documentación</strong><small>API, Luau y componentes</small></div></button>
-        <div class="sidebar-bottom"><span class="status-dot"></span> Gorbus Engine <span class="start-version">3.3.0</span></div>
+        <div class="sidebar-bottom"><span class="status-dot"></span> Gorbus Engine <span class="start-version">3.4.0</span></div>
       </aside>
       <main class="start-main">
         <section id="homeViewHome" class="home-view">
           <div class="home-welcome-row"><div><div class="eyebrow">TU ESPACIO DE CREACIÓN</div><h1>¿Qué vamos a crear?</h1><p>Empieza un proyecto nuevo o continúa donde lo dejaste.</p></div><div class="welcome-chip"><span class="welcome-chip-dot"></span> Editor listo para usar</div></div>
           <div class="home-hero">
-            <div class="hero-copy"><span class="hero-kicker">GORBUS ENGINE · 3.3.0</span><h2>De una idea a un mundo<br><em>jugable.</em></h2><p>Crea juegos 2D y 3D, programa con Luau y prueba tus juegos desde el navegador.</p><button id="heroCreateProject" class="hero-button">＋ Crear proyecto <span>→</span></button></div>
+            <div class="hero-copy"><span class="hero-kicker">GORBUS ENGINE · 3.4.0</span><h2>De una idea a un mundo<br><em>jugable.</em></h2><p>Crea juegos 2D y 3D, programa con Luau y prueba tus juegos desde el navegador.</p><button id="heroCreateProject" class="hero-button">＋ Crear proyecto <span>→</span></button></div>
             <div class="hero-art" aria-hidden="true"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-cube cube-back"></div><div class="hero-cube cube-main"></div><div class="hero-cube cube-front"></div><div class="hero-ground"></div><span class="hero-art-tag tag-luau">λ LUAU</span><span class="hero-art-tag tag-3d">◈ 3D</span></div>
           </div>
           <div class="start-section-head"><div><h2>Empezar con una plantilla</h2><p>Elige una base y personalízala a tu manera.</p></div><button class="text-action" data-home-tab="templates">Ver todas <span>→</span></button></div>
@@ -106,7 +107,7 @@
       </aside>
     </div>
   </section>
-  <div id="gorbusIntro" class="gorbus-intro" role="dialog" aria-modal="true"><div class="gorbus-intro-orbit"></div><div class="gorbus-intro-card"><div class="gorbus-intro-mark">G</div><div class="eyebrow">GORBUS ENGINE · 3.3.0</div><h1>Construye mundos.<br><em>Da vida a tus ideas.</em></h1><p>Editor 2D/3D, física Rapier, scripts Luau, herramientas de diseño de mundos y Gorbus AI para ayudarte a construir y portar tus juegos.</p><div class="gorbus-intro-actions"><label><input id="gorbusIntroNever" type="checkbox"> No volver a mostrar</label><button id="gorbusIntroContinue" type="button">Empezar a crear →</button></div></div></div>
+  <div id="gorbusIntro" class="gorbus-intro" role="dialog" aria-modal="true"><div class="gorbus-intro-orbit"></div><div class="gorbus-intro-card"><div class="gorbus-intro-mark">G</div><div class="eyebrow">GORBUS ENGINE · 3.4.0</div><h1>Construye mundos.<br><em>Da vida a tus ideas.</em></h1><p>Editor 2D/3D, física Rapier, scripts Luau, herramientas de diseño de mundos y Gorbus AI para ayudarte a construir y portar tus juegos.</p><div class="gorbus-intro-actions"><label><input id="gorbusIntroNever" type="checkbox"> No volver a mostrar</label><button id="gorbusIntroContinue" type="button">Empezar a crear →</button></div></div></div>
   <div id="homeCreateBackdrop" class="home-modal-backdrop hidden">
     <div class="home-create-modal" role="dialog" aria-modal="true" aria-labelledby="homeCreateTitle">
       <div class="home-create-head"><div><span class="eyebrow">NUEVO PROYECTO</span><h2 id="homeCreateTitle">Prepara tu espacio</h2></div><button id="homeCreateClose" class="home-modal-close" aria-label="Cerrar">×</button></div>
@@ -196,7 +197,7 @@
           <div id="dropHint" class="drop-hint hidden">Suelta aquí tu modelo 3D (.glb / .gltf)</div>
           <div id="statsBadge" class="stats-badge hidden">FPS: <b id="fpsValue">60</b></div>
           <div class="viewport-bottom-left"><span id="selectedLabel">Sin selección</span></div>
-          <div class="viewport-bottom-right"><span>GORBUS ENGINE</span><span class="version-tag">GE 3.3.0</span></div>
+          <div class="viewport-bottom-right"><span>GORBUS ENGINE</span><span class="version-tag">GE 3.4.0</span></div>
         </div>
         <div class="viewport-footer"><span><kbd>Alt</kbd> + ratón: orbitar</span><span><kbd>F</kbd>: enfocar</span><span><kbd>Del</kbd>: eliminar</span><span class="footer-spacer"></span><span id="coordinateReadout">X 0.00&nbsp;&nbsp; Y 0.00&nbsp;&nbsp; Z 0.00</span></div>
         <section class="bottom-panel panel" id="bottomPanel">

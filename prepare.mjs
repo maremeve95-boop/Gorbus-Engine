@@ -433,3 +433,11 @@ writeFileSync(mainPath, main);
 html = patchGE330HTML(readFileSync(htmlPath, 'utf8'));
 writeFileSync(htmlPath, html);
 console.log('Gorbus Engine 3.3.0: HTML game import and sandboxed runtime (Canvas, WebGL, audio, input, storage) enabled.');
+
+// Gorbus Engine 3.4.0: web/native export, persistent 16:9 thumbnails, richer Gorbus AI attachments and the UI/motion refresh.
+const { patchGE340Main, patchGE340HTML } = await import('./scripts/ge-3.4-integration.mjs');
+main = patchGE340Main(readFileSync(mainPath, 'utf8'));
+writeFileSync(mainPath, main);
+html = patchGE340HTML(readFileSync(htmlPath, 'utf8'));
+writeFileSync(htmlPath, html);
+console.log('Gorbus Engine 3.4.0: export pipeline, thumbnails, AI attachments v2 and UI refresh wired in.');

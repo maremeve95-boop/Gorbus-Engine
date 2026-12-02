@@ -106,8 +106,8 @@ await check('engine patch wires the runtime, is idempotent and bumps the version
   const main = readFileSync('src/main.js', 'utf8'), html = readFileSync('index.html', 'utf8'), pkgJson = JSON.parse(readFileSync('package.json', 'utf8'));
   for (const needle of ["from './html-runtime/ui.js'", 'initGorbusHTMLRuntime({', 'htmlGames:window.GorbusHTML?.serializeRefs?.()', 'GorbusHTML?.restoreRefs?.(data.htmlGames)', "label:'▶ Importar juego HTML...'", 'htmlSend:', 'Gorbus.htmlSend(']) assert.ok(main.includes(needle), 'missing: ' + needle);
   assert.equal(patchGE330Main(main), main); assert.equal(patchGE330HTML(html), html);
-  assert.ok(html.includes('<title>Gorbus Engine 3.3.0</title>') && pkgJson.version === '3.3.0');
-  assert.ok(main.includes("Gorbus Engine 3.3.0 listo."));
+  assert.ok(/<title>Gorbus Engine 3\.[34]\.0<\/title>/.test(html) && /^3\.[34]\.0$/.test(pkgJson.version));
+  assert.ok(/Gorbus Engine 3\.[34]\.0 listo\./.test(main));
 });
 
 await check('existing features are preserved (Luau runtime, Rapier physics, HTML->Luau port, 3.2 launcher, GLB import)', () => {

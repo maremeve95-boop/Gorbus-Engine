@@ -1,0 +1,9 @@
+{
+  "name": "Gorbus Sample Game",
+  "version": "1.0.0",
+  "identifier": "com.gorbus.samplegame",
+  "orientation": "any",
+  "fullscreen": false,
+  "platforms": {},
+  "generatedBy": "Gorbus Engine 3.4.0"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "gorbus-sample-game",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "native:doctor": "node scripts/native-doctor.mjs",
+    "icons": "tauri icon app-icon.png",
+    "tauri": "tauri",
+    "build:windows": "tauri icon app-icon.png && tauri build",
+    "build:macos": "tauri icon app-icon.png && tauri build --bundles app,dmg",
+    "build:android": "tauri icon app-icon.png && tauri android init && tauri android build --apk --aab",
+    "build:ios": "tauri icon app-icon.png && tauri ios init && tauri ios build",
+    "dev": "tauri dev"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

@@ -1,0 +1,14 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GE 3.4 harness</title></head>
+<body>
+<!-- Minimal DOM that mirrors the Gorbus AI prompt form from index.html; the real modules under test are imported below. -->
+<form id="gorbusAiPromptForm"><div class="gorbus-ai-code-head"><span class="ai-code-language">Luau</span></div><textarea id="gorbusAiPrompt"></textarea><button id="send" type="submit">Enviar</button></form>
+<input type="file" id="projectCoverInput" hidden>
+<div id="library"></div>
+<script type="module">
+  window.__scene = { format: 'GorbusScene', version: 8, project: 'Harness', mode: '3d', createdWith: 'Gorbus Engine 3.4.0', scriptLanguage: 'Luau', luauScript: 'function onStart() print("hola") end', files: { 'main.luau': 'x', 'npc/ai.luau': 'function onUpdate(dt) end' }, objects: [{ name: 'Suelo', kind: 'MESH', type: 'CUBE', position: [0, 0, 0], scale: [8, 1, 8], physics: { type: 'fixed' } }] };
+  window.GorbusEngine = { serializeScene: () => window.__scene };
+  window.GorbusAIModelId = 'nvidia/nemotron-3-ultra-550b-a55b:free';
+  const [att, thumbs, exp, tmod, store, core] = await Promise.all([import('/src/gorbus-ai-attachments.js'), import('/src/thumbnails/library.js'), import('/src/export/export-ui.js'), import('/src/thumbnails/thumbnails.js'), import('/src/html-runtime/store.js'), import('/src/export/export-core.js')]);
+  window.GE34 = { att, tmod, store, core, thumbs: thumbs.initGorbusThumbnails({ toast: (m) => (window.__toasts = (window.__toasts || []).concat(m)), rerender: () => {} }), exp: exp.initGorbusExport({ toast: () => {}, projectId: () => 'proj-1' }) };
+  window.GE34.ready = true;
+</script></body></html>

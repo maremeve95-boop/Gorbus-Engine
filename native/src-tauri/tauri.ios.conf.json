@@ -1,0 +1,14 @@
+{
+  "bundle": {
+    "iOS": {
+      "minimumSystemVersion": "14.0"
+    }
+  },
+  "app": {
+    "windows": [
+      {
+        "fullscreen": true
+      }
+    ]
+  }
+}
