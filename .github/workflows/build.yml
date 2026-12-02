@@ -25,8 +25,12 @@ jobs:
           npm install --no-save --no-audit --no-fund playwright
           npx playwright install --with-deps chromium
           npm run test:html
+      - name: GE 3.4.0 browser tests
+        run: npm run test:ge34
       - name: Build production bundle
         run: npm run build
+      - name: Gorbus Player browser e2e
+        run: npm run test:player
       - name: Package source ZIP
         run: zip -qr /tmp/Gorbus_Engine_GE_3.4.0.zip . -x '.git/*' 'node_modules/*' 'dist/*' '*.zip' && cp /tmp/Gorbus_Engine_GE_3.4.0.zip ./Gorbus_Engine_GE_3.4.0.zip
       - name: Upload source ZIP
